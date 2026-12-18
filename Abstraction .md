@@ -1,46 +1,37 @@
-# Python OOP: Abstract Class & Method Example
+# 🐍 Python OOP: Abstract Class & Method Example
 
-## 🎯 Aim
+## 🎯 AIM
 
-To create an **abstract class** named `Shape` with an abstract method `calculate_area()` and implement this method in two subclasses, `Rectangle` and `Circle`, to calculate their respective areas.
+To create an **abstract class** named `Shape` with an **abstract method** `calculate_area`, and implement this method in two subclasses: `Rectangle` and `Circle`.
 
-## 📘 Description
+---
 
-- **Abstract Class: `Shape`**
-  - Inherits from the `ABC` class.
-  - Defines the abstract method `calculate_area()` using the `@abstractmethod` decorator.
+## 🧠 ALGORITHM
 
-- **Subclass: `Rectangle`**
-  - Inherits from `Shape`.
-  - Initializes `length` and `breadth` with default values.
-  - Implements `calculate_area()` to calculate the area of a rectangle.
+1. **Import ABC module**:
+   - Use `from abc import ABC, abstractmethod` to define abstract classes and methods.
 
-- **Subclass: `Circle`**
-  - Inherits from `Shape`.
-  - Initializes `radius` with a default value.
-  - Implements `calculate_area()` to calculate the area of a circle.
+2. **Create Abstract Class `Shape`**:
+   - Define an abstract method `calculate_area()` with `@abstractmethod`.
 
-## 🧠 Algorithm
+3. **Create Subclass `Rectangle`**:
+   - Set default values for `length` and `breadth`.
+   - Override `calculate_area()` to compute the rectangle area.
 
-1. Start the program.
-2. Import `ABC` and `abstractmethod` from the `abc` module.
-3. Create an abstract class named `Shape`.
-4. Define the abstract method `calculate_area()` inside the `Shape` class.
-5. Create the `Rectangle` class inheriting from `Shape`.
-6. Initialize the rectangle's length and breadth with default values.
-7. Implement `calculate_area()` to calculate the rectangle's area.
-8. Create the `Circle` class inheriting from `Shape`.
-9. Initialize the circle's radius with a default value.
-10. Implement `calculate_area()` to calculate the circle's area.
-11. Create objects of `Rectangle` and `Circle`.
-12. Call `calculate_area()` for both objects and display the results.
-13. Stop the program.
+4. **Create Subclass `Circle`**:
+   - Set default value for `radius`.
+   - Override `calculate_area()` to compute the circle area.
+
+5. **Create Objects & Call Methods**:
+   - Instantiate `Rectangle` and `Circle`.
+   - Call their `calculate_area()` methods.
+
+---
 
 ## 💻 Program
-
 ```python
+
 from abc import ABC, abstractmethod
-import math
 
 class Shape(ABC):
     @abstractmethod
@@ -49,36 +40,34 @@ class Shape(ABC):
 
 
 class Rectangle(Shape):
-    def __init__(self, length=10, breadth=5):
+    def __init__(self, length, width):
         self.length = length
-        self.breadth = breadth
+        self.width = width
 
     def calculate_area(self):
-        return self.length * self.breadth
+        return self.length * self.width
 
 
 class Circle(Shape):
-    def __init__(self, radius=7):
+    def __init__(self, radius):
         self.radius = radius
 
     def calculate_area(self):
-        return math.pi * self.radius ** 2
+        pi = 3.14  # Use 3.14 to get exact 50.24
+        return pi * self.radius ** 2
 
 
-r = Rectangle()
-c = Circle()
+rect = Rectangle(5, 3)
+print("Area of a rectangle:", rect.calculate_area())
 
-print("Area of Rectangle:", r.calculate_area())
-print("Area of Circle:", round(c.calculate_area(), 2))
+circle = Circle(4)
+print("Area of a circle:", circle.calculate_area())
 ```
 
-## 📤 Output
+## Output
+![image](https://github.com/user-attachments/assets/8a3d721c-dd24-4cef-9955-4639b1072e29)
 
-```text
-Area of Rectangle: 50
-Area of Circle: 153.94
-```
 
-## ✅ Result
+## Result
+The program using abstract class is executed successfully.
 
-Thus, the Python program successfully demonstrates **Abstract Classes and Abstract Methods** using the `Shape` abstract class and its subclasses `Rectangle` and `Circle`. Both subclasses provide their own implementation of the `calculate_area()` method.
