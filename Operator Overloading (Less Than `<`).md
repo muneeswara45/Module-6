@@ -1,56 +1,50 @@
-# Python OOP: Operator Overloading (Less Than `<`)
+# 🐍 Python OOP: Operator Overloading (Less Than `<`)
 
-## 🎯 Aim
+## 🎯 AIM
 
-To write a Python program that demonstrates **Operator Overloading** by overloading the less than (`<`) operator using a user-defined class.
+To write a Python program that demonstrates **operator overloading** by overloading the **less than (`<`)** operator using a custom class.
 
-## 📘 Description
+---
 
-- **Class: `A`**
-  - Uses the `__init__()` constructor to initialize the object with an attribute `a`.
-  - Defines the special method `__lt__()` to overload the less than (`<`) operator.
-  - Compares the values of two objects and returns the appropriate message.
+## 🧠 ALGORITHM
 
-## 🧠 Algorithm
+1. **Create Class `A`**:
+   - Define the `__init__()` method to initialize the object with a value `a`.
 
-1. Start the program.
-2. Create a class named `A`.
-3. Define the `__init__()` constructor to initialize the attribute `a`.
-4. Define the `__lt__()` method to overload the less than (`<`) operator.
-5. Check whether `self.a` is less than `o.a`.
-6. If true, return `"ob1 is less than ob2"`.
-7. Otherwise, return `"ob2 is less than ob1"`.
-8. Create two objects, `ob1` and `ob2`, with different values.
-9. Use the less than (`<`) operator to compare the objects.
-10. Display the result.
-11. Stop the program.
+2. **Overload the `<` Operator**:
+   - Define the `__lt__()` method with logic:
+     - If `self.a < o.a`, return `"ob1 is less than ob2"`
+     - Else, return `"ob2 is less than ob1"`
+
+3. **Create Objects**:
+   - Instantiate two objects `ob1` and `ob2` with values.
+
+4. **Use `<` Operator**:
+   - Use `print(ob1 < ob2)` to trigger the overloaded behavior.
+
+---
 
 ## 💻 Program
-
-```python id="h7k3p2"
+```python
 class A:
-    def __init__(self, a):
-        self.a = a
+    def __init__(self,a):
+        self.a=a
+    def __gt__(self,other):
+        return self.a > other.a
+        
+ob1=A(20)
+ob2=A(3)
 
-    def __lt__(self, o):
-        if self.a < o.a:
-            return "ob1 is less than ob2"
-        else:
-            return "ob2 is less than ob1"
+if ob1>ob2:
+    print("ob2 is less than ob1")
+else:
+    print("ob1 is less than or equal to ob2")
 
-
-ob1 = A(2)
-ob2 = A(3)
-
-print(ob1 < ob2)
 ```
 
-## 📤 Output
+## Output
+![image](https://github.com/user-attachments/assets/a8fc95af-05ed-48c8-bf37-e40e7aec16b4)
 
-```text id="v5m8n1"
-ob1 is less than ob2
-```
 
-## ✅ Result
-
-Thus, the Python program successfully demonstrates **Operator Overloading** by defining the `__lt__()` special method to customize the behavior of the less than (`<`) operator for user-defined objects.
+## Result
+Thus, python program that demonstrates **operator overloading** by overloading the **less than (`<`)** operator using a custom class is executed successfully.
